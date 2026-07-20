@@ -12,6 +12,6 @@ class aIDEController extends Controller
         return Inertia::render('Aide/access');
     }
     public function dashboardAide(): Response{
-        return Inertia::render('MISU/dashboard');
+        return Inertia::render('Aide/dashboard');
     }
 }

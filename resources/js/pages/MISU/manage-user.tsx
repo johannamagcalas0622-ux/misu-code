@@ -76,8 +76,8 @@ export default function ManageUser({ users = [], roles = [] }: ManageUsersProps)
         e.preventDefault();
         if (!editingUser) return;
 
-        editForm.patch(`/MISU/manage-user/${editingUser.id}`, {
-            onSuccess: () => setEditingUser(null),
+        editForm.post(`/MISU/manage-user/${editingUser.id}`, {
+            onSuccess: () => editForm.reset(),
         });
     };
 

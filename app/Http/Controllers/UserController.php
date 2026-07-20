@@ -12,7 +12,7 @@ use Spatie\Activitylog\Models\Activity;
 
 class UserController extends Controller
 {
-    // Render the Manage User Page (List & Create form together or separate)
+
     public function index()
     {
         return Inertia::render('MISU/manage-user', [
@@ -30,13 +30,12 @@ class UserController extends Controller
     }
 
     // Process creating a new user
-    public function store(Request $request){
+    public function store(Request $request, User $user){
 
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => ['required', Rules\Password::defaults()],
-            // Change 'exists:roles,name' to this:
             'role' => ['required', 'string', 'exists:roles,name'],
         ]);
 
@@ -46,20 +45,45 @@ class UserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $user->update(array_filter([
-        'name' => $request->name,
-        'email' => $request->email,
-        'password' => $request->password ? Hash::make($request->password) : null,
-        'role' => $request->role,
-    ]));
+        // $user->update(array_filter([
+        // 'name' => $request->name,
+        // 'email' => $request->email,
+        // 'password' => $request->password ? Hash::make($request->password) : null,
+        // 'role' => $request->role,
+        // ]));
 
-        // Assign the role to the database
+        // $user->update($updateData);
+
+        $user->syncRoles($request->role);
+        // // Assign the role to the database
         $user->assignRole($request->role);
 
         return redirect()->back()->with('message', 'User created successfully!');
 
         
     }
+
+    public function updating(Request $request, User $user){
+        $user->update(array_filter([
+        'name' => $request->name,
+        'email' => $request->email,
+        'password' => $request->password ? Hash::make($request->password) : null,
+        'role' => $request->role,
+        ]));
+
+        // $user->update($updateData);
+        $user->syncRoles($request->role);
+        $user->assignRole($request->role);
+
+        redirect()->back()->with('message', 'User updated successfully!');
+        
+
+    }
+
+    //     $user->update($updateData);
+
+
+
     public function destroy(User $user)
 {
     $user->delete();

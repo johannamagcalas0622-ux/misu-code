@@ -33,6 +33,24 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // 🚀 DYNAMIC ROLE-BASED REDIRECT
+        $user = Auth::user();
+
+        // Check for specific roles and redirect using named routes if you have them,
+        // or string URLs if preferred. (Using route names like route('MISU/dashboard') is best practice)
+        if ($user->role === 'MISU') {
+            return redirect()->intended(route('MISU/dashboard', absolute: false));
+        }
+    
+        if ($user->role === 'Aide') {
+            return redirect()->intended('Aide/dashboard');
+        }
+
+        if ($user->role === 'Treasurer') {
+            return redirect()->intended('Treasurer/reports');
+        }
+
+        // Default fallback if no special role is matched
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

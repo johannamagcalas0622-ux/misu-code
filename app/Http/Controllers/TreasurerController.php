@@ -13,6 +13,6 @@ class TreasurerController extends Controller
         return Inertia::render('Treasurer/reports');
     }
     public function dashboardTreasurer(): Response{
-        return Inertia::render('MISU/dashboard');
+        return Inertia::render('Treasurer/dashboard');
     }
 }

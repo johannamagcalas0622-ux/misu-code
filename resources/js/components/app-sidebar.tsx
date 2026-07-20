@@ -32,7 +32,7 @@ const misuNavItems: NavItem[] = [
 const aideNavItems: NavItem[] = [
     {
         title: 'Administrative Aide Dashboard',
-        url: '/dashboard',
+        url: '/Aide/dashboard',
         icon: LayoutGrid,
     },
 ];
@@ -40,7 +40,7 @@ const aideNavItems: NavItem[] = [
 const treasurerNavItems: NavItem[] = [
     {
         title: 'Treasurer Dashboard',
-        url: '/dashboard',
+        url: '/Treasurer/dashboard',
         icon: LayoutGrid,
     },
 ];
@@ -114,7 +114,7 @@ const footerNavItems: NavItem[] = [
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href="/MISU/dashboard" prefetch>
+                            <Link href="/dashboard" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
